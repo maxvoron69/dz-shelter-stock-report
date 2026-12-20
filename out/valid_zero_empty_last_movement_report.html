@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Остатки к закупке — проверка выгрузки</title>
+<style>
+body { margin: 0; padding: 24px; background: #f3f5f8; color: #1f2933;
+       font: 15px/1.45 "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.page { max-width: 1100px; margin: 0 auto; background: #fff; padding: 28px 32px;
+        border: 1px solid #d9e2ec; border-radius: 10px; }
+h1 { margin: 0; font-size: 26px; }
+h2 { margin: 28px 0 8px; font-size: 20px; break-after: avoid; }
+h3 { margin: 18px 0 4px; font-size: 16px; }
+.sub { margin: 4px 0 0; color: #616e7c; }
+.note { margin: 0 0 8px; color: #3e4c59; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 18px 0 10px; }
+.tile { border: 1px solid #d9e2ec; border-radius: 8px; padding: 10px 12px; overflow-wrap: anywhere; }
+.tile .label { font-size: 12px; color: #616e7c; text-transform: uppercase; letter-spacing: .04em; }
+.tile .value { font-size: 22px; font-weight: 600; }
+.banner { border: 1px solid; border-radius: 8px; padding: 12px 14px; margin: 12px 0; }
+.banner.ok { background: #edf8f0; border-color: #b7dfc3; }
+.banner.error { background: #fdecea; border-color: #f0b4ad; }
+.banner ul { margin: 6px 0 0; padding-left: 20px; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 8px; }
+th, td { padding: 6px 8px; border-bottom: 1px solid #d9e2ec; text-align: left; vertical-align: top;
+         overflow-wrap: anywhere; }
+th { background: #eef2f6; font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+th.wrap { white-space: normal; }
+tr.start td { border-top: 2px solid #9fb3c8; }
+tr.total td { font-weight: 600; border-top: 2px solid #9fb3c8; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 13px; white-space: nowrap; }
+.need { font-weight: 700; white-space: nowrap; }
+.blank { color: #616e7c; font-style: italic; }
+.empty { color: #616e7c; font-style: italic; margin: 6px 0; }
+footer { margin-top: 28px; color: #616e7c; font-size: 13px; }
+@media print {
+  body { background: #fff; padding: 0; font-size: 10pt; }
+  .page { border: none; padding: 0; max-width: none; }
+  table { font-size: 9.5pt; }
+  th, td { padding: 4px 5px; }
+  code { font-size: 8.5pt; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  h3 { break-after: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header><h1>Остатки к закупке</h1><p class="sub">Проверка выгрузки склада приюта · сформировано 25.11.2026 21:39</p></header>
+<div class="tiles"><div class="tile"><div class="label">Дата выгрузки</div><div class="value">24.11.2026</div></div><div class="tile"><div class="label">Входной файл</div><div class="value">valid_zero_empty_last_movement.csv</div></div><div class="tile"><div class="label">Проверено позиций</div><div class="value">2</div></div><div class="tile"><div class="label">Прошло проверку</div><div class="value">2</div></div><div class="tile"><div class="label">Требуют сверки</div><div class="value">0</div></div><div class="tile"><div class="label">Замечаний</div><div class="value">0</div></div><div class="tile"><div class="label">К пополнению</div><div class="value">1</div></div></div>
+<div class="banner ok"><strong>Отчёт можно использовать для закупки.</strong> В раздел 2 попали только позиции без замечаний; позиции из раздела 1 нужно сначала сверить с сотрудниками.</div>
+<p class="note">Проверено — все строки выгрузки без заголовка. Прошло проверку — строки без замечаний. Требуют сверки — строки хотя бы с одним замечанием; у одной строки может быть несколько замечаний.</p>
+<section><h2>1. Что нужно сверить</h2><p class="note">0 строк на сверку, 0 замечаний. Если у строки несколько проблем, замечания к ней идут подряд. Номера строк как в CSV, заголовок — строка 1.</p><p class="empty">Замечаний нет: все строки прошли проверку.</p></section><section><h2>2. Что пополнить</h2><p class="note">Только позиции, прошедшие проверку, у которых остаток строго меньше минимума. «Пополнить» — сколько не хватает до минимума, в единице позиции. Если остаток ровно на минимуме, позиции здесь нет.</p><h3>Остаток 0 — 1 позиция</h3><p class="note">Товара нет. Пополнять до минимума в первую очередь.</p><table><colgroup><col style="width:5%"><col style="width:16%"><col style="width:10%"><col style="width:21%"><col style="width:10%"><col style="width:8%"><col style="width:9%"><col style="width:10%"><col style="width:11%"></colgroup><thead><tr><th class="num">№</th><th class="">Зона</th><th class="">Код</th><th class="">Товар</th><th class="">Ячейка</th><th class="">Ед.</th><th class="num">Остаток</th><th class="num">Минимум</th><th class="">Пополнить</th></tr></thead><tbody><tr><td class="num">1</td><td>зона ухода (care)</td><td><code>PR-0147</code></td><td>Впитывающие пелёнки, 60 × 90 см</td><td>C-01-04</td><td>упак.</td><td class="num">0</td><td class="num">8</td><td class="need">8 упак.</td></tr></tbody></table><h3>Остаток ниже минимума — 0 позиций</h3><p class="note">Товар есть, но меньше минимума.</p><p class="empty">Позиций нет.</p></section><section><h2>3. Сводка для закупки</h2><p class="note">Считаются только позиции, прошедшие проверку. Показано число позиций: остатки в штуках, килограммах и упаковках складывать нельзя.</p><h3>По зонам</h3><table><colgroup><col style="width:28%"><col style="width:18%"><col style="width:18%"><col style="width:18%"><col style="width:18%"></colgroup><thead><tr><th class="">Зона</th><th class="num wrap">Корректных позиций</th><th class="num wrap">Остаток 0 при минимуме больше 0</th><th class="num wrap">Остаток больше 0, ниже минимума</th><th class="num wrap">Всего к пополнению</th></tr></thead><tbody><tr><td>сухой склад (dry)</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><td>зона ухода (care)</td><td class="num">2</td><td class="num">1</td><td class="num">0</td><td class="num">1</td></tr><tr class="total"><td>Итого</td><td class="num">2</td><td class="num">1</td><td class="num">0</td><td class="num">1</td></tr></tbody></table><h3>По категориям</h3><table><colgroup><col style="width:28%"><col style="width:18%"><col style="width:18%"><col style="width:18%"><col style="width:18%"></colgroup><thead><tr><th class="">Категория</th><th class="num wrap">Корректных позиций</th><th class="num wrap">Остаток 0 при минимуме больше 0</th><th class="num wrap">Остаток больше 0, ниже минимума</th><th class="num wrap">Всего к пополнению</th></tr></thead><tbody><tr><td>Текстиль</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr><tr><td>Уход</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">1</td></tr><tr class="total"><td>Итого</td><td class="num">2</td><td class="num">1</td><td class="num">0</td><td class="num">1</td></tr></tbody></table></section>
+<footer>Отчёт сформирован по файлу «valid_zero_empty_last_movement.csv». Исходная выгрузка не изменялась.</footer>
+</div>
+</body>
+</html>
